@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solicitud de Afiliación — AGARA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0f1e3d;
+      --navy-light: #162447;
+      --gold: #c49a2a;
+      --gold-light: #dbb84a;
+      --cream: #f5f2eb;
+    }
+    body { font-family: 'Inter', sans-serif; background-color: var(--cream); color: #1a1a2e; }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+    /* Navbar */
+    #navbar {
+      background: rgba(15,30,61,0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(196,154,42,0.3);
+    }
+    .nav-link {
+      color: #ccc; font-size: 0.8rem; letter-spacing: 0.1em;
+      text-transform: uppercase; font-weight: 500;
+      transition: color 0.2s; padding: 0.4rem 0;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-link:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+    /* Botón gold */
+    .btn-gold {
+      background: var(--gold); color: #0f1e3d;
+      font-weight: 600; font-size: 0.85rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.85rem 2.5rem; display: inline-block;
+      transition: all 0.25s; border: 2px solid var(--gold);
+      cursor: pointer;
+    }
+    .btn-gold:hover { background: transparent; color: var(--gold); }
+    .btn-gold:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Inputs */
+    .field-input {
+      width: 100%;
+      border: 1px solid #d1cfc8;
+      background: white;
+      padding: 0.75rem 1rem;
+      font-size: 0.875rem;
+      font-family: 'Inter', sans-serif;
+      transition: border-color 0.2s;
+      border-radius: 0;
+      outline: none;
+    }
+    .field-input:focus { border-color: var(--gold); }
+    .field-input::placeholder { color: #aaa; }
+
+    select.field-input { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; }
+
+    .field-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 0.5rem;
+    }
+    .field-required { color: var(--gold); margin-left: 2px; }
+
+    /* Sección del formulario */
+    .form-section {
+      background: white;
+      padding: 2.5rem;
+      margin-bottom: 2rem;
+      border-top: 3px solid var(--gold);
+      box-shadow: 0 2px 16px rgba(15,30,61,0.06);
+    }
+    .form-section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .form-section-title .section-num {
+      width: 28px; height: 28px;
+      background: var(--gold);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .form-section-divider {
+      width: 40px; height: 2px;
+      background: var(--gold);
+      margin: 0.75rem 0 1.75rem;
+    }
+
+    /* Checkbox custom */
+    .custom-checkbox {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      cursor: pointer;
+    }
+    .custom-checkbox input[type="checkbox"] {
+      width: 18px; height: 18px;
+      accent-color: var(--gold);
+      flex-shrink: 0;
+      margin-top: 2px;
+      cursor: pointer;
+    }
+
+    /* Progress bar */
+    #progress-bar {
+      position: fixed;
+      top: 64px; left: 0;
+      height: 3px;
+      background: var(--gold);
+      width: 0%;
+      transition: width 0.3s ease;
+      z-index: 99;
+    }
+
+    /* Steps indicator */
+    .gold-line { display: block; width: 48px; height: 2px; background: var(--gold); margin: 1rem 0; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
+      <a href="index.html" class="flex items-center space-x-3">
+        <img src="img/AGARA Logo.png" alt="AGARA" class="h-9 object-contain">
+        <span style="font-family:'Playfair Display',serif; color:white; font-size:1.1rem; letter-spacing:0.05em;">AGARA</span>
+      </a>
+      <div class="hidden md:flex items-center space-x-8">
+        <a href="index.html#nosotros" class="nav-link">Nosotros</a>
+        <a href="index.html#beneficios" class="nav-link">Beneficios</a>
+        <a href="index.html#contacto" class="nav-link">Contacto</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Barra de progreso del formulario -->
+  <div id="progress-bar"></div>
+
+  <!-- HERO DE PÁGINA -->
+  <header style="background: linear-gradient(160deg, #0a1628 0%, #0f1e3d 60%, #162447 100%); padding-top: 64px;">
+    <div class="max-w-3xl mx-auto px-6 py-16 text-center">
+      <p style="font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); font-weight:600;">Formulario oficial</p>
+      <span class="gold-line" style="margin: 1rem auto;"></span>
+      <h1 class="text-3xl md:text-4xl font-bold text-white mb-4">Solicitud de Afiliación</h1>
+      <p class="text-gray-400 text-sm leading-relaxed max-w-lg mx-auto">
+        Completá el formulario con tus datos para iniciar el proceso de afiliación a AGARA. Los campos marcados con <span style="color:var(--gold);">*</span> son obligatorios.
+      </p>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-6 py-14">
+    <form id="afiliate-form" novalidate>
+
+      <!-- 1. DATOS PERSONALES -->
+      <div class="form-section">
+        <div class="form-section-title">
+          <span class="section-num">1</span>
+          Datos Personales
+        </div>
+        <div class="form-section-divider"></div>
+        <div class="grid md:grid-cols-2 gap-x-6 gap-y-5">
+          <div>
+            <label class="field-label">Nombres <span class="field-required">*</span></label>
+            <input type="text" required placeholder="Juan" class="field-input">
+          </div>
+          <div>
+            <label class="field-label">Apellidos <span class="field-required">*</span></label>
+            <input type="text" required placeholder="Pérez" class="field-input">
+          </div>
+          <div>
+            <label class="field-label">Fecha de Nacimiento <span class="field-required">*</span></label>
+            <input type="date" required class="field-input">
+          </div>
+          <div>
+            <label class="field-label">Sexo <span class="field-required">*</span></label>
+            <select required class="field-input">
+              <option value="">Seleccione...</option>
+              <option>Femenino</option>
+              <option>Masculino</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Estado Civil <span class="field-required">*</span></label>
+            <select required class="field-input">
+              <option value="">Seleccione...</option>
+              <option>Casado/a</option>
+              <option>Soltero/a</option>
+              <option>Viudo/a</option>
+              <option>Divorciado/a</option>
+              <option>Unión convivencial</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Nacionalidad <span class="field-required">*</span></label>
+            <input type="text" required placeholder="Argentina" class="field-input">
+          </div>
+          <div>
+            <label class="field-label">N° DNI <span class="field-required">*</span></label>
+            <input type="text" required placeholder="12.345.678" class="field-input">
+          </div>
+          <div>
+            <label class="field-label">Teléfono de Contacto <span class="field-required">*</span></label>
+            <input type="tel" required placeholder="+54 11 1234-5678" class="field-input">
+          </div>
+          <div class="md:col-span-2">
+            <label class="field-label">Correo Electrónico <span class="field-required">*</span></label>
+            <input type="email" required placeholder="correo@dominio.com" class="field-input">
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. DOMICILIO -->
+      <div class="form-section">
+        <div class="form-section-title">
+          <span class="section-num">2</span>
+          Domicilio Personal
+        </div>
+        <div class="form-section-divider"></div>
+        <div class="grid md:grid-cols-2 gap-x-6 gap-y-5">
+          <div class="md:col-span-2">
+            <label class="field-label">Calle y Número <span class="field-required">*</span></label>
+            <input type="text" required placeholder="Av. Corrientes 1234" class="field-input">
+          </div>
+          <div>
+            <label class="field-label">Localidad <span class="field-required">*</span></label>
+            <input type="text" required placeholder="Buenos Aires" class="field-input">
+          </div>
+          <div>
+            <label class="field-label">Provincia <span class="field-required">*</span></label>
+            <input type="text" required placeholder="Buenos Aires" class="field-input">
+          </div>
+          <div>
+            <label class="field-label">Código Postal <span class="field-required">*</span></label>
+            <input type="text" required placeholder="C1043" class="field-input">
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. FORMACIÓN -->
+      <div class="form-section">
+        <div class="form-section-title">
+          <span class="section-num">3</span>
+          Formación Académica
+        </div>
+        <div class="form-section-divider"></div>
+        <div class="grid md:grid-cols-2 gap-x-6 gap-y-5">
+          <div>
+            <label class="field-label">Nivel de Estudios <span class="field-required">*</span></label>
+            <select required class="field-input">
+              <option value="">Seleccione...</option>
+              <option>Universitario</option>
+              <option>Posgrado</option>
+              <option>Doctorado</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Título / Carrera <span class="field-required">*</span></label>
+            <input type="text" required placeholder="Abogacía / Derecho" class="field-input">
+          </div>
+          <div>
+            <label class="field-label">Universidad / Institución <span class="field-required">*</span></label>
+            <input type="text" required placeholder="UBA / UNC / etc." class="field-input">
+          </div>
+          <div>
+            <label class="field-label">Año de Graduación</label>
+            <input type="number" placeholder="2010" min="1960" max="2030" class="field-input">
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. DATOS LABORALES -->
+      <div class="form-section">
+        <div class="form-section-title">
+          <span class="section-num">4</span>
+          Datos Laborales
+        </div>
+        <div class="form-section-divider"></div>
+        <div class="grid md:grid-cols-2 gap-x-6 gap-y-5">
+          <div>
+            <label class="field-label">N° de Legajo <span class="field-required">*</span></label>
+            <input type="text" required class="field-input">
+          </div>
+          <div>
+            <label class="field-label">N° de CUIL <span class="field-required">*</span></label>
+            <input type="text" required placeholder="20-12345678-9" class="field-input">
+          </div>
+          <div>
+            <label class="field-label">Organismo donde trabaja <span class="field-required">*</span></label>
+            <input type="text" required class="field-input">
+          </div>
+          <div>
+            <label class="field-label">Organismo que liquida su haber <span class="field-required">*</span></label>
+            <input type="text" required class="field-input">
+          </div>
+          <div class="md:col-span-2">
+            <label class="field-label">Domicilio del lugar de trabajo <span class="field-required">*</span></label>
+            <input type="text" required placeholder="Calle 123, Localidad" class="field-input">
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. DATOS BANCARIOS -->
+      <div class="form-section">
+        <div class="form-section-title">
+          <span class="section-num">5</span>
+          Datos Bancarios / Pago
+        </div>
+        <div class="form-section-divider"></div>
+        <div class="space-y-5">
+          <label class="custom-checkbox">
+            <input type="checkbox" id="banco-nacion">
+            <span class="text-sm text-gray-600">Percibo mis haberes a través del <strong>Banco Nación</strong></span>
+          </label>
+          <label class="custom-checkbox">
+            <input type="checkbox" id="debito-auto">
+            <span class="text-sm text-gray-600">Acepto el <strong>pago por débito automático</strong></span>
+          </label>
+          <div id="cuenta-container">
+            <label class="field-label">N° de Caja de Ahorro</label>
+            <input type="text" id="caja-ahorro" placeholder="000-000000/0" class="field-input" style="max-width:320px;">
+            <p class="text-xs text-gray-400 mt-2">Ingresá el número de cuenta sin espacios ni guiones.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. DECLARACIÓN -->
+      <div class="form-section" style="background: #fafaf7; border-top-color: #0f1e3d;">
+        <div class="form-section-title">
+          <span class="section-num" style="background: var(--navy);">6</span>
+          Declaración y Consentimiento
+        </div>
+        <div class="form-section-divider" style="background: var(--navy);"></div>
+        <div class="bg-white border border-gray-200 p-5 mb-5 text-xs text-gray-500 leading-relaxed" style="font-style:italic;">
+          Dejo expresa constancia que de solicitar en el futuro mi desafiliación, lo haré mediante nota individual presentada personalmente ante la entidad gremial, o bien, por telegrama o carta documento individual (no colectiva); ello en un todo de acuerdo a lo reglamentado por la Ley N° 23.551, su Decreto Reglamentario y su Estatuto Social, a fin de garantizar la expresa voluntad del afiliado. Declaro conocer y aceptar las normas vigentes para el uso de los servicios al momento de requerir los mismos.
+        </div>
+        <label class="custom-checkbox">
+          <input type="checkbox" id="declaracion" required>
+          <span class="text-sm text-gray-700"><strong>Declaro haber leído y acepto</strong> los términos y condiciones de afiliación a AGARA. <span class="field-required">*</span></span>
+        </label>
+      </div>
+
+      <!-- SUBMIT -->
+      <div class="text-center mt-4">
+        <button type="submit" id="submit-btn" class="btn-gold" style="min-width: 260px;">
+          Enviar solicitud de afiliación
+        </button>
+        <p class="text-xs text-gray-400 mt-4">Tu información es confidencial y será utilizada exclusivamente para el proceso de afiliación.</p>
+      </div>
+
+    </form>
+
+    <!-- Mensaje de éxito (oculto) -->
+    <div id="success-msg" class="hidden text-center py-16">
+      <div style="width:64px; height:64px; background:var(--gold); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 1.5rem;">
+        <svg class="w-8 h-8 text-white" fill="none" stroke="white" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+        </svg>
+      </div>
+      <h2 class="text-2xl font-bold mb-3" style="color:var(--navy);">Solicitud recibida</h2>
+      <p class="text-gray-500 mb-8">Nos contactaremos a la brevedad para completar el proceso de afiliación.<br>Revisá tu casilla de correo.</p>
+      <a href="index.html" class="btn-gold">Volver al inicio</a>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer style="background:#080f1f;" class="py-10 px-6">
+    <div class="max-w-6xl mx-auto text-center">
+      <img src="img/AGARA Logo.png" alt="AGARA" class="h-10 mx-auto mb-4 object-contain opacity-80">
+      <p class="text-gray-600 text-xs">© 2025 AGARA — Todos los derechos reservados</p>
+    </div>
+  </footer>
+
+  <script>
+    // Progress bar basado en scroll del formulario
+    window.addEventListener('scroll', () => {
+      const form = document.getElementById('afiliate-form');
+      if (!form) return;
+      const rect = form.getBoundingClientRect();
+      const total = form.offsetHeight;
+      const scrolled = Math.max(0, -rect.top);
+      const pct = Math.min(100, (scrolled / total) * 100);
+      document.getElementById('progress-bar').style.width = pct + '%';
+    });
+
+    // Mobile toggle
+    const toggle = document.getElementById('menu-toggle');
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        document.getElementById('mobile-menu')?.classList.toggle('hidden');
+      });
+    }
+
+    // Submit form
+    document.getElementById('afiliate-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const declaracion = document.getElementById('declaracion');
+      if (!declaracion.checked) {
+        declaracion.closest('.form-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        declaracion.closest('label').style.color = '#c0392b';
+        return;
+      }
+      document.getElementById('afiliate-form').style.display = 'none';
+      document.getElementById('success-msg').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
